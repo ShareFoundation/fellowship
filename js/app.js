@@ -55,7 +55,7 @@
 
   function renderYears() {
     yearsNav.innerHTML = allYears.map(function (y) {
-      if (isSoon(y)) return '<button class="year-btn soon" type="button" disabled aria-disabled="true">' + esc(y) + ' <span class="soon-tag">Coming soon!</span></button>';
+      if (isSoon(y)) return '<button class="year-btn soon" type="button" disabled aria-disabled="true">' + esc(y) + ' Coming Soon!</button>';
       return '<button class="year-btn" type="button" data-year="' + esc(y) + '" aria-current="' + (y === currentYear) + '">' + esc(y) + '</button>';
     }).join("");
   }

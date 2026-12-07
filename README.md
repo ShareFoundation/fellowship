@@ -16,7 +16,7 @@ Static site for **fellowship.sharefoundation.info**. Plain HTML, CSS and JavaScr
 ## Add a new year (e.g. 2027)
 
 1. Open `js/data.js`.
-2. At the bottom there is a 2027 block with `comingSoon: true`. That shows a grey "Coming soon!" button that can't be clicked.
+2. At the bottom there is a 2027 block with `comingSoon: true`. That shows a "2027 Coming Soon!" button that can't be clicked.
 3. When ready, delete the `comingSoon: true,` line and fill in the fellows. The 2027 button becomes active, and the newest open year opens first.
 4. For 2028 and later, copy the 2027 block and change the year.
 

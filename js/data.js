@@ -237,7 +237,7 @@ The project is developed with the support of the SHARE Foundation Digital Securi
     }
 
     ,
-    /* 2027 shows as a grey "Coming soon!" button that can't be clicked.
+    /* 2027 shows as a "2027 Coming Soon!" button that can't be clicked.
        When the fellows are ready: delete the line  comingSoon: true,  and fill in the fellows
        (copy one fellow block from 2026 as a starting point). */
     "2027": {
