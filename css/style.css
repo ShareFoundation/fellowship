@@ -46,7 +46,7 @@ a { color: inherit; }
 .year-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
 .year-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
 .year-btn[aria-current="true"] { background: var(--ink); color: var(--paper); }
-.year-btn.soon { background: var(--ink); color: var(--paper); cursor: default; }
+.year-btn.soon { background: var(--pink); color: var(--paper); border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); cursor: default; }
 .year-btn.soon:hover, .year-btn.soon:active { transform: none; box-shadow: 4px 4px 0 var(--ink); }
 .year-btn:focus-visible, .card:focus-visible, .back:focus-visible, .output-btn:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
 
