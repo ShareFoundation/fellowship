@@ -150,7 +150,7 @@ Ultimately, the project connects cybersecurity awareness with digital literacy, 
           name: "Lazar Čovs",
           photo: "",
           from: "",
-          projectTitle: "",
+          projectTitle: "Cyber incidents",
           outputUrl: "",
           outputLabel: "See the final output",
           bio: `Lazar Čovs is a Serbian data specialist, investigative journalist and media trainer working at the intersection of journalism, digital security, OSINT, data analysis and public-interest storytelling. He currently works in strategic analytics and data science at the International Committee of the Red Cross, where he leads work on brand perception analytics, harmful narratives, social listening, risk monitoring and evidence-based recommendations for decision-makers.
