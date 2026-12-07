@@ -15,8 +15,18 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  // Make web addresses clickable (text is escaped first)
+  function linkify(html) {
+    return html.replace(/https?:\/\/[^\s<)]+[^\s<).,;:!?]/g, function (u) {
+      return '<a href="' + u + '" target="_blank" rel="noopener">' + u + '</a>';
+    });
+  }
+  // Blank line = new paragraph. A line starting with "## " = subheading.
   function paragraphs(text) {
-    return String(text || "").split(/\n\s*\n/).filter(Boolean).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+    return String(text || "").split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean).map(function (p) {
+      if (p.indexOf("## ") === 0) return "<h4>" + esc(p.slice(3)) + "</h4>";
+      return "<p>" + linkify(esc(p)) + "</p>";
+    }).join("");
   }
   function initials(name) {
     return String(name || "?").split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase();
@@ -55,7 +65,7 @@
     cards.innerHTML = y.fellows.map(function (f, i) {
       return '<a class="card" href="#' + esc(year) + '-' + esc(f.id) + '" style="--i:' + i + ';--c:' + COLORS[i % COLORS.length] + '">' +
         '<div class="card-body"><h3 class="card-name">' + esc(f.name) + '</h3>' +
-        '<p class="card-project">' + esc(f.projectTitle) + '</p>' +
+        (f.projectTitle ? '<p class="card-project">' + esc(f.projectTitle) + '</p>' : "") +
         '<span class="card-more">View profile <span>&rarr;</span></span></div></a>';
     }).join("");
   }
@@ -69,8 +79,8 @@
         '<span class="profile-year">Fellow ' + esc(year) + '</span>' +
         '<h2 class="profile-name">' + esc(f.name) + '</h2>' +
         (f.from ? '<p class="profile-from">' + esc(f.from) + '</p>' : "") +
-        '<h3>About</h3>' + paragraphs(f.bio) +
-        '<h3>Project</h3><p class="profile-project-title">' + esc(f.projectTitle) + '</p>' + paragraphs(f.project) +
+        '<h3>Short bio</h3>' + paragraphs(f.bio) +
+        '<h3>Project description</h3>' + (f.projectTitle ? '<p class="profile-project-title">' + esc(f.projectTitle) + '</p>' : "") + paragraphs(f.project) +
         out +
       '</div>';
     $("back").setAttribute("href", "#" + year);
