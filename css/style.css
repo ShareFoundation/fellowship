@@ -76,7 +76,14 @@ main { padding-block: 40px 72px; }
 .card:hover .card-more span { transform: translateX(4px); }
 
 /* ---------- Profile ---------- */
-.back { display: inline-flex; align-items: center; min-height: 44px; font: 500 16px/1 var(--text); text-decoration: none; border-bottom: 2px solid var(--pink); margin-bottom: 28px; }
+.back { display: inline-flex; align-items: stretch; min-height: 48px; margin-bottom: 32px; font: 700 18px/1 var(--display); text-decoration: none; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+.back-arrow { display: grid; place-items: center; width: 48px; background: var(--pink); color: var(--paper); border-right: 2px solid var(--ink); font-size: 22px; transition: background .2s; }
+.back-text { display: flex; align-items: center; padding: 0 18px; }
+.back:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.back:hover .back-arrow { background: var(--ink); }
+.back:hover .back-arrow { animation: nudge .5s var(--ease); }
+.back:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+@keyframes nudge { 40% { transform: translateX(-4px); } }
 .profile { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
 .profile-photo { --c: var(--blue); border: 2px solid var(--ink); background: var(--c); aspect-ratio: 4 / 5; overflow: hidden; box-shadow: 10px 10px 0 var(--c); position: sticky; top: 24px; animation: slideIn .7s var(--ease) both; }
 .profile-photo img, .profile-photo svg { width: 100%; height: 100%; object-fit: cover; }
