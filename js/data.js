@@ -236,14 +236,14 @@ The project is developed with the support of the SHARE Foundation Digital Securi
       ]
     }
 
-    /* EXAMPLE — remove the slashes and stars to add 2027:
     ,
+    /* 2027 shows as a grey "Coming soon!" button that can't be clicked.
+       When the fellows are ready: delete the line  comingSoon: true,  and fill in the fellows
+       (copy one fellow block from 2026 as a starting point). */
     "2027": {
-      intro: "Text about the 2027 generation.",
-      fellows: [
-        { id: "new-fellow", name: "New Fellow", photo: "", from: "", projectTitle: "", bio: "", project: "", outputUrl: "", outputLabel: "See the final output" }
-      ]
+      comingSoon: true,
+      intro: "",
+      fellows: []
     }
-    */
   }
 };

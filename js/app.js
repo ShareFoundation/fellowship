@@ -4,7 +4,9 @@
 
   var DATA = window.FELLOWSHIP || { years: {} };
   var COLORS = ["#a4d7e7", "#ff3366", "#ffd545", "#00adee", "#f07f2e"];
-  var years = Object.keys(DATA.years).sort(function (a, b) { return b - a; }); // newest first
+  var allYears = Object.keys(DATA.years).sort(function (a, b) { return a - b; }); // oldest first, like on the sketch
+  var isSoon = function (y) { return !!DATA.years[y].comingSoon; };
+  var years = allYears.filter(function (y) { return !isSoon(y); }).reverse(); // open years, newest first
   var currentYear = null;
 
   var $ = function (id) { return document.getElementById(id); };
@@ -52,7 +54,8 @@
   }
 
   function renderYears() {
-    yearsNav.innerHTML = years.map(function (y) {
+    yearsNav.innerHTML = allYears.map(function (y) {
+      if (isSoon(y)) return '<button class="year-btn soon" type="button" disabled aria-disabled="true">' + esc(y) + ' <span class="soon-tag">Coming soon!</span></button>';
       return '<button class="year-btn" type="button" data-year="' + esc(y) + '" aria-current="' + (y === currentYear) + '">' + esc(y) + '</button>';
     }).join("");
   }
@@ -135,7 +138,7 @@
   function route() {
     var hash = decodeURIComponent(location.hash.slice(1));
     var m = hash.match(/^(\d{4})(?:-(.+))?$/);
-    var year = m && DATA.years[m[1]] ? m[1] : years[0];
+    var year = m && DATA.years[m[1]] && !isSoon(m[1]) ? m[1] : years[0];
     var id = m && m[2];
     var changedYear = year !== currentYear;
     currentYear = year;
