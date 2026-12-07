@@ -106,7 +106,6 @@
     $("profile").className = "profile" + (f.photo ? "" : " no-photo");
     $("profile").innerHTML = pic +
       '<div class="profile-text">' +
-        '<span class="profile-year">Fellow ' + esc(year) + '</span>' +
         '<h2 class="profile-name">' + esc(f.name) + '</h2>' +
         (f.from ? '<p class="profile-from">' + esc(f.from) + '</p>' : "") +
         section("Short bio", paragraphs(f.bio), true) +

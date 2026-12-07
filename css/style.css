@@ -89,7 +89,7 @@ main { padding-block: 40px 72px; }
 .profile-photo img, .profile-photo svg { width: 100%; height: 100%; object-fit: cover; }
 .profile-text { animation: fadeUp .7s .1s var(--ease) both; }
 .profile-year { display: inline-block; font: 700 15px/1 var(--display); background: var(--ink); color: var(--paper); padding: 6px 10px; }
-.profile-name { margin: 14px 0 4px; font: 700 clamp(36px, 5vw, 56px)/1.02 var(--display); letter-spacing: -.02em; }
+.profile-name { margin: 0 0 4px; font: 700 clamp(36px, 5vw, 56px)/1.02 var(--display); letter-spacing: -.02em; }
 .profile-from { margin: 0 0 28px; color: var(--muted); }
 .acc { margin-top: 28px; border-top: 3px solid var(--pink); }
 .acc > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 12px 0; cursor: pointer; }
