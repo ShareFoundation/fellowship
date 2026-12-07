@@ -70,6 +70,33 @@
     }).join("");
   }
 
+  // One accordion section: a pink title that opens and closes the text below it
+  function section(title, html, open) {
+    return '<details class="acc"' + (open ? ' open' : '') + '><summary><h3>' + esc(title) + '</h3><span class="acc-icon" aria-hidden="true"></span></summary>' +
+      '<div class="acc-body">' + html + '</div></details>';
+  }
+
+  // Smooth open/close animation for the accordion
+  document.addEventListener("click", function (e) {
+    var sum = e.target.closest(".acc > summary");
+    if (!sum || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    e.preventDefault();
+    var d = sum.parentNode, body = d.querySelector(".acc-body");
+    if (d.dataset.busy) return;
+    d.dataset.busy = "1";
+    if (d.open) {
+      body.style.height = body.scrollHeight + "px";
+      requestAnimationFrame(function () { body.style.height = "0px"; body.style.opacity = "0"; });
+      setTimeout(function () { d.open = false; body.style.height = body.style.opacity = ""; delete d.dataset.busy; }, 380);
+    } else {
+      d.open = true;
+      var h = body.scrollHeight;
+      body.style.height = "0px"; body.style.opacity = "0";
+      requestAnimationFrame(function () { body.style.height = h + "px"; body.style.opacity = "1"; });
+      setTimeout(function () { body.style.height = body.style.opacity = ""; delete d.dataset.busy; }, 380);
+    }
+  });
+
   function renderProfile(year, f, i) {
     var out = f.outputUrl ? '<a class="output-btn" href="' + esc(f.outputUrl) + '" target="_blank" rel="noopener">' + esc(f.outputLabel || "See the final output") + ' <span aria-hidden="true">&#8599;</span></a>' : "";
     var pic = f.photo ? '<div class="profile-photo" style="--c:' + COLORS[i % COLORS.length] + '">' + photo(f, i) + '</div>' : "";
@@ -79,8 +106,8 @@
         '<span class="profile-year">Fellow ' + esc(year) + '</span>' +
         '<h2 class="profile-name">' + esc(f.name) + '</h2>' +
         (f.from ? '<p class="profile-from">' + esc(f.from) + '</p>' : "") +
-        '<h3>Short bio</h3>' + paragraphs(f.bio) +
-        '<h3>Project description</h3>' + (f.projectTitle ? '<p class="profile-project-title">' + esc(f.projectTitle) + '</p>' : "") + paragraphs(f.project) +
+        section("Short bio", paragraphs(f.bio), true) +
+        section("Project description", (f.projectTitle ? '<p class="profile-project-title">' + esc(f.projectTitle) + '</p>' : "") + paragraphs(f.project), true) +
         out +
       '</div>';
     $("back").setAttribute("href", "#" + year);
