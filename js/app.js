@@ -23,11 +23,23 @@
       return '<a href="' + u + '" target="_blank" rel="noopener">' + u + '</a>';
     });
   }
-  // Blank line = new paragraph. A line starting with "## " = subheading.
+  // Inline marks: [text](https://link), **bold**, [^3] = footnote number
+  function inline(s) {
+    var keep = [];
+    var html = esc(s).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, function (m, t, u) {
+      keep.push('<a href="' + u + '" target="_blank" rel="noopener">' + t + '</a>');
+      return "\u0000" + (keep.length - 1) + "\u0000";
+    });
+    html = linkify(html).replace(/\u0000(\d+)\u0000/g, function (m, i) { return keep[i]; });
+    return html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\[\^(\d+)\]/g, '<sup class="fn">$1</sup>');
+  }
+  // Blank line = new paragraph. "# " = heading, "## " = subheading. Lines starting with "- " = bullet list.
   function paragraphs(text) {
     return String(text || "").split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean).map(function (p) {
-      if (p.indexOf("## ") === 0) return "<h4>" + esc(p.slice(3)) + "</h4>";
-      return "<p>" + linkify(esc(p)) + "</p>";
+      if (p.indexOf("# ") === 0) return "<h3>" + inline(p.slice(2)) + "</h3>";
+      if (p.indexOf("## ") === 0) return "<h4>" + inline(p.slice(3)) + "</h4>";
+      if (/^- /.test(p)) return "<ul>" + p.split(/\n(?=- )/).map(function (li) { return "<li>" + inline(li.slice(2).trim()) + "</li>"; }).join("") + "</ul>";
+      return "<p>" + inline(p) + "</p>";
     }).join("");
   }
   function initials(name) {
@@ -138,7 +150,9 @@
         (w.hero.caption ? '<figcaption>' + esc(w.hero.caption) + '</figcaption>' : "") + '</figure>' : "") +
       '<header class="work-head"><h2 class="work-title">' + esc(w.title || f.projectTitle) + '</h2>' +
         '<p class="work-author">' + esc(w.author || f.name) + '</p></header>' +
-      '<div class="work-body">' + body + '</div>';
+      '<div class="work-body">' + body +
+        (w.notes && w.notes.length ? '<section class="work-notes"><h3>Notes</h3><ol>' + w.notes.map(function (n) { return "<li>" + inline(n) + "</li>"; }).join("") + '</ol></section>' : "") +
+      '</div>';
     $("work-back").setAttribute("href", "#" + year + "-" + f.id);
     $("work-back-text").textContent = f.name;
     document.title = (w.title || f.projectTitle) + " — " + f.name + " — SHARE Digital Security Fellowship";
