@@ -140,7 +140,7 @@ By offering these tips in both Albanian and English, the project helps local jou
           photo: "",
           from: "",
           projectTitle: "Cybersecurity Awareness Among High School Students in Kosovo: Developing Practical Recommendations for Safer Online Behavior",
-          outputUrl: "https://drive.google.com/drive/folders/1QS88b1on2F6P8CP0LXfmth_PW9dIWR9g?usp=drive_link",
+          outputUrl: "files/2026/fjolla-ramadani-final-output.pdf",
           outputLabel: "View full project",
           bio: `Fjolla Ramadani is an emerging cybersecurity professional and researcher from Kosovo whose interests lie at the intersection of information security, digital safety, online privacy, and human behavior. She studied Cybersecurity at the Faculty of Security Studies at the University for Business and Technology (UBT) in Prishtina, developing an academic foundation in understanding digital threats and the importance of protecting information and systems.
 
