@@ -40,3 +40,7 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 ## Publish
 
 Upload the whole folder to the web host for `fellowship.sharefoundation.info`. It also works on GitHub Pages, Netlify or Cloudflare Pages with no settings.
+
+## After changing CSS or JS
+
+Browsers keep old copies of `css/style.css` and the `js/` files. When you change one of them, also change the `?v=...` number after its name in `index.html` (for example `?v=20261214b` to `?v=20261220a`). Then every visitor gets the new version.
