@@ -192,8 +192,8 @@ Ultimately, the project argues that credentials are part of public digital infra
           photo: "",
           from: "",
           projectTitle: "GameWise",
-          outputUrl: "",
-          outputLabel: "See the final output",
+          outputUrl: "projects/2026/marko-paloski/",
+          outputLabel: "View full project",
           bio: `Marko Paloski is a Senior Systems Engineer from North Macedonia with a strong interest in internet governance, digital policy, cybersecurity, and the social impact of emerging technologies. His professional background in IT infrastructure and systems engineering, combined with his interest in public policy, allows him to explore the intersection of technology, governance, and society.
 
 Marko is particularly interested in how digital governance frameworks, regulatory approaches, and multi stakeholder cooperation shape the development and use of the internet. He is passionate about meaningful youth participation in policymaking processes and ensuring that young people have the knowledge, skills, and opportunities to contribute to discussions about the future of the digital world.
