@@ -10,7 +10,7 @@
   var currentYear = null;
 
   var $ = function (id) { return document.getElementById(id); };
-  var yearsNav = $("years"), cards = $("cards"), listView = $("list-view"), profileView = $("profile-view"), workView = $("work-view");
+  var yearsNav = $("years"), cards = $("cards"), listView = $("list-view"), profileView = $("profile-view"), workView = $("work-view"), aboutView = $("about-view");
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -168,7 +168,7 @@
 
   // Fade the old view out, then show the new one (CSS does the fade-in)
   function swap(show, hide, fill) {
-    var views = [listView, profileView, workView];
+    var views = [listView, profileView, workView, aboutView];
     var visible = views.filter(function (v) { return !v.hidden && v !== show; })[0] || (!show.hidden ? show : null);
     var done = function () {
       fill();
@@ -184,9 +184,25 @@
     } else { done(); }
   }
 
-  // Routes: "#2026" = list for a year, "#2026-fellow-id" = profile, "#2026-fellow-id/work" = work page
+  // The "About the Fellowship" page
+  function renderAbout() {
+    var ab = DATA.about || {};
+    $("about").innerHTML = '<h2 class="about-title">' + esc(ab.title || "About the Fellowship") + '</h2>' +
+      '<div class="about-body">' + paragraphs(ab.text) + '</div>';
+    document.title = (ab.title || "About the Fellowship") + " — SHARE Digital Security Fellowship";
+  }
+
+  // Routes: "#about" = About the Fellowship, "#2026" = list for a year, "#2026-fellow-id" = profile, "#2026-fellow-id/work" = work page
   function route() {
     var hash = decodeURIComponent(location.hash.slice(1));
+    $("about-link").setAttribute("aria-current", hash === "about" ? "page" : "false");
+    if (hash === "about") {
+      currentYear = null;
+      renderYears();
+      swap(aboutView, listView, renderAbout);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
     var m = hash.match(/^(\d{4})(?:-(.+))?$/);
     var year = m && DATA.years[m[1]] && !isSoon(m[1]) ? m[1] : years[0];
     var id = m && m[2], isWork = false;

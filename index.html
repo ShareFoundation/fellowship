@@ -20,7 +20,10 @@
           <span class="brand-mark">SHARE</span>
           <span class="brand-sub">Foundation</span>
         </a>
-        <a class="top-link" href="https://sharefoundation.info/en/about-us/">About</a>
+        <nav class="top-links" aria-label="About">
+          <a class="top-link" id="about-link" href="#about">About the Fellowship</a>
+          <a class="top-link" href="https://sharefoundation.info/en/about-us/" target="_blank" rel="noopener">About the SHARE Foundation <span class="ext" aria-hidden="true">&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+        </nav>
       </div>
       <h1 class="title">SHARE Digital Security Fellowship</h1>
       <nav class="years" id="years" aria-label="Choose a year"></nav>
@@ -42,6 +45,11 @@
     <section id="profile-view" class="view" hidden>
       <a class="back" id="back" href="#"><span class="back-arrow" aria-hidden="true">&larr;</span><span class="back-text">All fellows</span></a>
       <article class="profile" id="profile"></article>
+    </section>
+
+    <!-- ABOUT THE FELLOWSHIP -->
+    <section id="about-view" class="view" hidden>
+      <article class="about" id="about"></article>
     </section>
 
     <!-- ONE FELLOW'S WORK (separate page with text and pictures) -->

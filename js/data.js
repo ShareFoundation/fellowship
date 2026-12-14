@@ -25,6 +25,16 @@
 */
 
 window.FELLOWSHIP = {
+  /* The "About the Fellowship" page (header button). Opens at #about. Blank line = new paragraph. */
+  about: {
+    title: "About the Fellowship",
+    text: `Digital security in the Western Balkans is no longer only a technical concern. Journalists, activists and civil society organisations face spyware and invasive surveillance, online harassment, technology-facilitated gender-based violence, and coordinated disinformation campaigns, increasingly amplified and driven by AI tools. Weak enforcement of existing laws, media capture and shrinking civic space make these threats harder to resist, and their effects reach beyond those directly targeted. Our experience with the SHARE Foundation's Digital Rights Summer School has shown a need for deeper research and stronger networking across the region.
+
+The Digital Security Fellowship brings together a group of fellows from across the Western Balkans to examine these challenges and respond to them. We are looking for journalists, activists, researchers and others working to protect digital rights, whether they have years of experience in digital security or are encountering these issues more and more in their work. Fellows will learn from experts and from one another, connecting what is happening in their own communities to wider regional and global trends.
+
+The Fellowship programme combines workshops, mentoring and individual research to build practical skills and a deeper understanding of the threats shaping our digital environment. Our aim is to support a regional network of people who can recognise risks, help protect their communities and continue working together long after the Fellowship ends.`
+  },
+
   years: {
     "2026": {
       intro: "",
