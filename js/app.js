@@ -101,7 +101,7 @@
   });
 
   function renderProfile(year, f, i) {
-    var work = f.work ? '<a class="output-btn work-btn" href="#' + esc(year) + '-' + esc(f.id) + '/work">' + esc(f.work.linkLabel || "Read about the work") + ' <span aria-hidden="true">&rarr;</span></a>' : "";
+    var work = f.work ? '<a class="output-btn work-btn" href="#' + esc(year) + '-' + esc(f.id) + '/work">' + esc(f.work.linkLabel || "View full project") + ' <span aria-hidden="true">&rarr;</span></a>' : "";
     var out = f.outputUrl ? '<a class="output-btn" href="' + esc(f.outputUrl) + '" target="_blank" rel="noopener">' + esc(f.outputLabel || "See the final output") + ' <span aria-hidden="true">&#8599;</span></a>' : "";
     var pic = f.photo ? '<div class="profile-photo" style="--c:' + COLORS[i % COLORS.length] + '">' + photo(f, i) + '</div>' : "";
     $("profile").className = "profile" + (f.photo ? "" : " no-photo");

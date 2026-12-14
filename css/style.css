@@ -111,8 +111,6 @@ main { padding-block: 40px 72px; }
 
 .profile-links { display: flex; flex-wrap: wrap; gap: 16px 20px; margin-top: 28px; }
 .profile-links .output-btn { margin-top: 0; }
-.work-btn { background: var(--ink); box-shadow: 5px 5px 0 var(--pink); }
-.work-btn:hover { box-shadow: 7px 7px 0 var(--pink); }
 .work-btn span { transition: transform .25s var(--ease); }
 .work-btn:hover span { transform: translateX(4px); }
 

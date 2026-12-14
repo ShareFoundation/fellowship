@@ -210,7 +210,7 @@ Ultimately, GameWise promotes a more informed and evidence-based approach to chi
           work: {
             title: "I Think, Therefore I Am Generated",
             author: "Tijana Jevrić",
-            linkLabel: "Read about the work",
+            linkLabel: "View full project",
             hero: { src: "images/work/2026/tijana-jevric/hero-collage.jpg", alt: "Collage: the words always prepared and scared on black, the artist facing her silver-suited digital double, and lines of code", caption: "I Think, Therefore I Am Generated, 2026." },
             body: [
               `Since the beginning of its existence, humankind has left traces behind. What has changed throughout history is the form in which the trace is left, and the question of who, or what, preserves it. Today we leave digital traces almost unconsciously, through clicks, searches, photographs, locations and health data. What appears to be a banal interaction with a screen is in fact a continuous archiving of our identity in systems whose mechanisms we rarely understand. Boris Groys (1947) describes this shift in radical terms, claiming that "reality itself is secondary to the archive: it is everything that remained outside of it." The legacy of the contemporary person paradoxically becomes larger in volume, yet essentially poorer than what earlier generations left behind. A digital record can remember a voice and a word, but it cannot remember pain, fatigue, doubt or suffering, because suffering cannot be reduced to data.`,
