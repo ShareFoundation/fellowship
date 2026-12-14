@@ -10,7 +10,7 @@
   var currentYear = null;
 
   var $ = function (id) { return document.getElementById(id); };
-  var yearsNav = $("years"), cards = $("cards"), listView = $("list-view"), profileView = $("profile-view");
+  var yearsNav = $("years"), cards = $("cards"), listView = $("list-view"), profileView = $("profile-view"), workView = $("work-view");
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -101,6 +101,7 @@
   });
 
   function renderProfile(year, f, i) {
+    var work = f.work ? '<a class="output-btn work-btn" href="#' + esc(year) + '-' + esc(f.id) + '/work">' + esc(f.work.linkLabel || "Read about the work") + ' <span aria-hidden="true">&rarr;</span></a>' : "";
     var out = f.outputUrl ? '<a class="output-btn" href="' + esc(f.outputUrl) + '" target="_blank" rel="noopener">' + esc(f.outputLabel || "See the final output") + ' <span aria-hidden="true">&#8599;</span></a>' : "";
     var pic = f.photo ? '<div class="profile-photo" style="--c:' + COLORS[i % COLORS.length] + '">' + photo(f, i) + '</div>' : "";
     $("profile").className = "profile" + (f.photo ? "" : " no-photo");
@@ -110,18 +111,46 @@
         (f.from ? '<p class="profile-from">' + esc(f.from) + '</p>' : "") +
         section("Short bio", paragraphs(f.bio), true) +
         section("Project description", (f.projectTitle ? '<p class="profile-project-title">' + esc(f.projectTitle) + '</p>' : "") + paragraphs(f.project), true) +
-        out +
+        (work || out ? '<div class="profile-links">' + work + out + '</div>' : "") +
       '</div>';
     $("back").setAttribute("href", "#" + year);
     document.title = f.name + " — SHARE Digital Security Fellowship " + year;
   }
 
+  // One picture (or a row of pictures) with a caption, inside the work page
+  function figure(b) {
+    var imgs = (b.images || []).map(function (im) {
+      return '<img src="' + esc(im.src) + '" alt="' + esc(im.alt || "") + '" loading="lazy">';
+    }).join("");
+    return '<figure class="work-fig' + (b.images && b.images.length > 1 ? " pair" : "") + (b.size ? " " + esc(b.size) : "") + '">' +
+      '<div class="work-fig-imgs">' + imgs + '</div>' +
+      (b.caption ? '<figcaption>' + esc(b.caption) + '</figcaption>' : "") + '</figure>';
+  }
+
+  // The separate page for a fellow's work: hero picture, title, then text and pictures in order
+  function renderWork(year, f, i) {
+    var w = f.work, c = COLORS[i % COLORS.length];
+    var body = (w.body || []).map(function (b) {
+      return typeof b === "string" ? paragraphs(b) : figure(b);
+    }).join("");
+    $("work").innerHTML =
+      (w.hero ? '<figure class="work-hero" style="--c:' + c + '"><img src="' + esc(w.hero.src) + '" alt="' + esc(w.hero.alt || "") + '">' +
+        (w.hero.caption ? '<figcaption>' + esc(w.hero.caption) + '</figcaption>' : "") + '</figure>' : "") +
+      '<header class="work-head"><h2 class="work-title">' + esc(w.title || f.projectTitle) + '</h2>' +
+        '<p class="work-author">' + esc(w.author || f.name) + '</p></header>' +
+      '<div class="work-body">' + body + '</div>';
+    $("work-back").setAttribute("href", "#" + year + "-" + f.id);
+    $("work-back-text").textContent = f.name;
+    document.title = (w.title || f.projectTitle) + " — " + f.name + " — SHARE Digital Security Fellowship";
+  }
+
   // Fade the old view out, then show the new one (CSS does the fade-in)
   function swap(show, hide, fill) {
-    var visible = !hide.hidden ? hide : (!show.hidden ? show : null);
+    var views = [listView, profileView, workView];
+    var visible = views.filter(function (v) { return !v.hidden && v !== show; })[0] || (!show.hidden ? show : null);
     var done = function () {
       fill();
-      hide.hidden = true;
+      views.forEach(function (v) { if (v !== show) v.hidden = true; });
       show.hidden = false;
       show.classList.remove("leaving");
       // restart the entry animation
@@ -133,12 +162,13 @@
     } else { done(); }
   }
 
-  // Routes: "#2026" = list for a year, "#2026-fellow-id" = profile
+  // Routes: "#2026" = list for a year, "#2026-fellow-id" = profile, "#2026-fellow-id/work" = work page
   function route() {
     var hash = decodeURIComponent(location.hash.slice(1));
     var m = hash.match(/^(\d{4})(?:-(.+))?$/);
     var year = m && DATA.years[m[1]] && !isSoon(m[1]) ? m[1] : years[0];
-    var id = m && m[2];
+    var id = m && m[2], isWork = false;
+    if (id && /\/work$/.test(id)) { id = id.replace(/\/work$/, ""); isWork = true; }
     var changedYear = year !== currentYear;
     currentYear = year;
     renderYears();
@@ -146,7 +176,10 @@
     var list = DATA.years[year] ? DATA.years[year].fellows : [];
     var idx = id ? list.findIndex(function (f) { return f.id === id; }) : -1;
 
-    if (idx > -1) {
+    if (idx > -1 && isWork && list[idx].work) {
+      swap(workView, profileView, function () { renderWork(year, list[idx], idx); });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (idx > -1) {
       swap(profileView, listView, function () { renderProfile(year, list[idx], idx); });
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
