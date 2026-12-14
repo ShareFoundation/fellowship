@@ -121,7 +121,7 @@
       '<div class="profile-text">' +
         '<h2 class="profile-name">' + esc(f.name) + '</h2>' +
         (f.from ? '<p class="profile-from">' + esc(f.from) + '</p>' : "") +
-        section("Short bio", paragraphs(f.bio), true) +
+        section("Short bio", paragraphs(f.bio), false) +
         section("Project description", (f.projectTitle ? '<p class="profile-project-title">' + esc(f.projectTitle) + '</p>' : "") + paragraphs(f.project), true) +
         (work || out ? '<div class="profile-links">' + work + out + '</div>' : "") +
       '</div>';
