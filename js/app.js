@@ -114,6 +114,13 @@
 
   function renderProfile(year, f, i) {
     var work = f.work ? '<a class="output-btn work-btn" href="#' + esc(year) + '-' + esc(f.id) + '/work">' + esc(f.work.linkLabel || "View full project") + ' <span aria-hidden="true">&rarr;</span></a>' : "";
+    var groups = (f.outputs || []).length ? '<div class="downloads"><h3 class="downloads-title">' + esc(f.outputsTitle || "Downloads") + '</h3>' +
+      f.outputs.map(function (g) {
+        return '<div class="dl-group"><p class="dl-group-name">' + esc(g.group) + '</p><div class="dl-links">' +
+          (g.links || []).map(function (l) {
+            return '<a class="dl-link" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + ' <span aria-hidden="true">&#8599;</span></a>';
+          }).join("") + '</div></div>';
+      }).join("") + '</div>' : "";
     var out = f.outputUrl ? '<a class="output-btn" href="' + esc(f.outputUrl) + '" target="_blank" rel="noopener">' + esc(f.outputLabel || "See the final output") + ' <span aria-hidden="true">&#8599;</span></a>' : "";
     var pic = f.photo ? '<div class="profile-photo" style="--c:' + COLORS[i % COLORS.length] + '">' + photo(f, i) + '</div>' : "";
     $("profile").className = "profile" + (f.photo ? "" : " no-photo");
@@ -124,6 +131,7 @@
         section("Short bio", paragraphs(f.bio), false) +
         section("Project description", (f.projectTitle ? '<p class="profile-project-title">' + esc(f.projectTitle) + '</p>' : "") + paragraphs(f.project), true) +
         (work || out ? '<div class="profile-links">' + work + out + '</div>' : "") +
+        groups +
       '</div>';
     $("back").setAttribute("href", "#" + year);
     document.title = f.name + " — SHARE Digital Security Fellowship " + year;

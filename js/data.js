@@ -95,6 +95,20 @@ The article argues that the mechanisms regulated by the EU Digital Services Act 
           projectTitle: "Practical Digital and Field Security Guide for Environmental Reporters and Activists",
           outputUrl: "",
           outputLabel: "See the final output",
+          /* Several downloads, shown in groups instead of one big button */
+          outputsTitle: "Download the toolkit",
+          outputs: [
+            { group: "English", links: [
+              { label: "Screen version", url: "files/2026/arlis-alikaj/toolkit-english.pdf" },
+              { label: "A5 print", url: "files/2026/arlis-alikaj/toolkit-english-a5-print.pdf" },
+              { label: "A4 booklet print", url: "files/2026/arlis-alikaj/toolkit-english-a4-booklet-print.pdf" }
+            ] },
+            { group: "Albanian", links: [
+              { label: "Screen version", url: "files/2026/arlis-alikaj/toolkit-albanian.pdf" },
+              { label: "A5 print", url: "files/2026/arlis-alikaj/toolkit-albanian-a5-print.pdf" },
+              { label: "A4 booklet print", url: "files/2026/arlis-alikaj/toolkit-albanian-a4-booklet-print.pdf" }
+            ] }
+          ],
           bio: `Arlis Alikaj is an investigative journalist, environmental researcher, and activist from Albania. He leads the Environmental Center for Study and Implementation (Qendra Mjedisore Për Studime dhe Zbatime), works with Aleksandër Xhuvani University in Elbasan, and is a member of the OSCE-supported Consultative Group against Environmental Crimes in Albania. His work focuses on environmental protection, local democracy, digital security, and human rights in the Western Balkans.
 
 Over the years, Arlis has reported on environmental crimes, illegal logging, river pollution, and ecological damage in protected places like Shebenik-Jabllanica National Park and the Shkumbin River valley. His reporting also covers gender equality and the challenges facing young people in rural communities. His work has been published by regional and international media, including Transitions Online and VOICES Magazine.

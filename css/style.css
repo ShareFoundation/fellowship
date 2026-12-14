@@ -147,6 +147,17 @@ sup.fn { font-size: .66em; font-weight: 700; color: var(--pink); line-height: 0;
 @media (min-width: 1100px) { .work-fig.pair { margin-inline: -120px; } }
 @media (max-width: 560px) { .work-fig.pair .work-fig-imgs { grid-template-columns: 1fr; } .work-body p { font-size: 17px; } }
 
+/* Several downloads in groups (e.g. one toolkit in two languages) */
+.downloads { margin-top: 32px; padding-top: 16px; border-top: 3px solid var(--pink); }
+.profile .downloads-title { margin: 0 0 16px; font: 700 clamp(24px, 3vw, 30px)/1.1 var(--display); color: var(--pink); }
+.dl-group { margin-bottom: 18px; }
+.profile .dl-group-name { margin: 0 0 8px; font: 700 18px/1.2 var(--display); }
+.dl-links { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.dl-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 14px; font: 500 16px/1 var(--text); text-decoration: none; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--pink); transition: transform .2s var(--ease), box-shadow .2s var(--ease), background .2s; }
+.dl-link span { color: var(--pink); }
+.dl-link:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--pink); background: color-mix(in srgb, var(--pink) 10%, #fff); }
+.dl-link:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+
 .profile.no-photo { grid-template-columns: minmax(0, 1fr); max-width: 820px; }
 .empty { padding: 40px; border: 2px dashed var(--line); text-align: center; color: var(--muted); }
 
