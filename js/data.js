@@ -109,14 +109,14 @@ The article argues that the mechanisms regulated by the EU Digital Services Act 
           outputsTitle: "Download the toolkit",
           outputs: [
             { group: "English", links: [
-              { label: "Screen version", url: "files/2026/arlis-alikaj/toolkit-english.pdf?v=2" },
-              { label: "A5 print", url: "files/2026/arlis-alikaj/toolkit-english-a5-print.pdf?v=2" },
-              { label: "A4 booklet print", url: "files/2026/arlis-alikaj/toolkit-english-a4-booklet-print.pdf?v=2" }
+              { label: "Screen version", url: "files/2026/arlis-alikaj/toolkit-english.pdf?v=3" },
+              { label: "A5 print", url: "files/2026/arlis-alikaj/toolkit-english-a5-print.pdf?v=3" },
+              { label: "A4 booklet print", url: "files/2026/arlis-alikaj/toolkit-english-a4-booklet-print.pdf?v=3" }
             ] },
             { group: "Albanian", links: [
-              { label: "Screen version", url: "files/2026/arlis-alikaj/toolkit-albanian.pdf?v=2" },
-              { label: "A5 print", url: "files/2026/arlis-alikaj/toolkit-albanian-a5-print.pdf?v=2" },
-              { label: "A4 booklet print", url: "files/2026/arlis-alikaj/toolkit-albanian-a4-booklet-print.pdf?v=2" }
+              { label: "Screen version", url: "files/2026/arlis-alikaj/toolkit-albanian.pdf?v=3" },
+              { label: "A5 print", url: "files/2026/arlis-alikaj/toolkit-albanian-a5-print.pdf?v=3" },
+              { label: "A4 booklet print", url: "files/2026/arlis-alikaj/toolkit-albanian-a4-booklet-print.pdf?v=3" }
             ] }
           ],
           bio: `Arlis Alikaj is an investigative journalist, environmental researcher, and activist from Albania. He leads the Environmental Center for Study and Implementation (Qendra Mjedisore Për Studime dhe Zbatime), works with Aleksandër Xhuvani University in Elbasan, and is a member of the OSCE-supported Consultative Group against Environmental Crimes in Albania. His work focuses on environmental protection, local democracy, digital security, and human rights in the Western Balkans.
