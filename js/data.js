@@ -81,7 +81,7 @@ Cyber Shield grew out of Ahmed's hands-on experience supporting people in sensit
           name: "Anja Vučinić",
           photo: "",
           from: "",
-          projectTitle: "Gender-based digital violence (GBDV)",
+          projectTitle: "The question of Gender-based digital violence (GBDV) in Montenegro's DSA implementation",
           outputUrl: "files/2026/gender-based-digital-violence-in-montenegro.pdf",
           outputLabel: "View full project",
           bio: `Anja Vučinić is a Montenegrin lawyer and researcher specialising in intersectional research in human rights, gender equality and digital governance. She holds a Bachelor of Laws from the Faculty of Law, University of Belgrade (2017–2021), and a Master's degree in Human Rights and Democracy in South-East Europe (ERMA) co-founded by the University of Bologna and the University of Sarajevo (2023–2024).
