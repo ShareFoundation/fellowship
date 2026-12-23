@@ -45,7 +45,7 @@ Upload the whole folder to the web host for `fellowship.sharefoundation.info`. I
 
 ## Social media preview
 
-The picture is `images/og-image.png` (1200 x 630). The text is in the `og:` and `twitter:` lines at the top of `index.html`. They need full addresses, so if the site moves to a new address, replace `https://olisol.github.io/fellowship/` in those lines.
+The picture is `images/og-image.png` (1200 x 630). The text is in the `og:` and `twitter:` lines at the top of `index.html`. They need full addresses, so if the site moves to a new address, replace `https://fellowship.sharefoundation.info/` in those lines.
 
 ## After changing CSS or JS
 
