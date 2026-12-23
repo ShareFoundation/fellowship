@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Page not found — SHARE Digital Security Fellowship</title>
+  <meta name="robots" content="noindex">
+  <!-- This page can open at any address, so links need a fixed starting folder:
+       /fellowship/ on GitHub Pages, / on a domain of its own. -->
+  <base href="/fellowship/">
+  <script>
+    if (!/\.github\.io$/.test(location.hostname)) document.querySelector("base").href = "/";
+  </script>
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261214b">
+  <style>
+    .hero { min-height: 100vh; min-height: 100svh; border-bottom: 0; }
+    .hero-inner { min-height: 100vh; min-height: 100svh; grid-template-areas: "brand" "message"; grid-template-rows: auto 1fr; }
+    .message { grid-area: message; align-self: center; }
+    .code { margin: 0; font: 700 clamp(120px, 26vw, 320px)/.8 var(--display); letter-spacing: -.04em; color: var(--pink); text-shadow: .03em .03em 0 var(--ink); animation: rise .8s var(--ease) both; }
+    .message .title { max-width: none; margin-top: 36px; font-size: clamp(34px, 5vw, 64px); }
+    .message p { margin: 16px 0 0; font-size: 20px; }
+    .message .back { margin: 32px 0 0; }
+  </style>
+</head>
+<body>
+  <main class="hero" style="padding-block: 0">
+    <div class="wrap hero-inner">
+      <div class="topbar">
+        <a class="brand" href="https://sharefoundation.info/en/" aria-label="SHARE Foundation">
+          <span class="brand-mark">SHARE</span>
+          <span class="brand-sub">Foundation</span>
+        </a>
+      </div>
+      <div class="message">
+        <div class="code" aria-hidden="true">404</div>
+        <h1 class="title">Page not found</h1>
+        <p>This page does not exist or has moved.</p>
+        <a class="back" href="./"><span class="back-arrow" aria-hidden="true">&larr;</span><span class="back-text">Back to the Fellowship</span></a>
+      </div>
+    </div>
+    <div class="grid-bg" aria-hidden="true"></div>
+  </main>
+</body>
+</html>

@@ -10,6 +10,8 @@ Static site for **fellowship.sharefoundation.info**. Plain HTML, CSS and JavaScr
 | `css/style.css` | Colors, fonts, layout, animations |
 | `js/data.js` | **All content: years and fellows. Edit this one.** |
 | `js/app.js` | Page logic (no need to edit) |
+| `404.html` | "Page not found" page. GitHub Pages shows it by itself; another web host may need a setting |
+| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Browser tab and phone icons |
 | `images/fellows/` | Put fellow photos here |
 | `images/logos/` | Put donor and SHARE logos here |
 
