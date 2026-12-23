@@ -41,6 +41,10 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 
 Upload the whole folder to the web host for `fellowship.sharefoundation.info`. It also works on GitHub Pages, Netlify or Cloudflare Pages with no settings.
 
+## Social media preview
+
+The picture is `images/og-image.png` (1200 x 630). The text is in the `og:` and `twitter:` lines at the top of `index.html`. They need full addresses, so if the site moves to a new address, replace `https://olisol.github.io/fellowship/` in those lines.
+
 ## After changing CSS or JS
 
 Browsers keep old copies of `css/style.css` and the `js/` files. When you change one of them, also change the `?v=...` number after its name in `index.html` (for example `?v=20261214b` to `?v=20261220a`). Then every visitor gets the new version.
